@@ -1,0 +1,596 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background-color: #f5f0eb;
+    border-bottom: 1px solid #e0d8d0;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 500;
+    color: #333;
+}
+
+.nav {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-item {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 60px;
+    background-color: #f5f0eb;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.animation-btn {
+    padding: 20px 40px;
+    font-size: 16px;
+    border: 2px solid #333;
+    border-radius: 12px;
+    background-color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.animation-btn:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.image-placeholder {
+    width: 200px;
+    height: 120px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.image-placeholder .line {
+    height: 8px;
+    background-color: #333;
+    border-radius: 2px;
+}
+
+.image-placeholder .line:nth-child(2) {
+    width: 85%;
+}
+
+.image-placeholder .line:nth-child(3) {
+    width: 90%;
+}
+
+.image-placeholder .line:nth-child(4) {
+    width: 75%;
+}
+
+/* Content Section */
+.content {
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.content-row {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.content-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.content-image {
+    width: 100px;
+    height: 120px;
+    border: 2px solid #333;
+    border-radius: 16px;
+    background-color: #fff;
+    flex-shrink: 0;
+}
+
+.content-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.text-line {
+    height: 10px;
+    background-color: #333;
+    border-radius: 2px;
+}
+
+.text-line.short {
+    width: 60%;
+}
+
+/* Grid Section - Flip Cards */
+.grid-section {
+    padding: 40px 80px;
+    display: flex;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    width: 100%;
+}
+
+/* Flip Card Container */
+.flip-card {
+    aspect-ratio: 4/3;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s ease;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Front and Back Common Styles */
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* Front Side */
+.flip-card-front {
+    overflow: hidden;
+}
+
+.flip-card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.image-overlay span {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+}
+
+.image-overlay.multiline span {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Back Side */
+.flip-card-back {
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.flip-card-back.orange {
+    background: linear-gradient(135deg, #d97706, #c2410c);
+}
+
+.flip-card-back.blue {
+    background: linear-gradient(135deg, #0284c7, #1e40af);
+}
+
+.flip-card-back.red {
+    background: linear-gradient(135deg, #e11d48, #9f1239);
+}
+
+.flip-card-back.teal {
+    background: linear-gradient(135deg, #0d9488, #047857);
+}
+
+.flip-card-back.purple {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+
+.flip-card-back.green {
+    background: linear-gradient(135deg, #15803d, #065f46);
+}
+
+.back-title {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.back-text {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Legacy image-card styles (kept for reference) */
+.image-card {
+    position: relative;
+    aspect-ratio: 4/3;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.image-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.image-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Legacy grid styles (kept for reference) */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 400px;
+}
+
+.grid-item {
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+}
+
+.grid-item.outline {
+    border: 2px solid #333;
+    background-color: #fff;
+}
+
+.grid-item.filled {
+    background-color: #333;
+}
+
+/* Footer */
+.footer {
+    margin-top: auto;
+    padding: 20px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Responsive - Tablet */
+@media (max-width: 1024px) {
+    .hero {
+        padding: 30px 40px;
+        gap: 30px;
+    }
+
+    .content {
+        padding: 50px 40px;
+        gap: 40px;
+    }
+
+    .grid-section {
+        padding: 40px 40px;
+    }
+
+    .image-placeholder {
+        width: 180px;
+        height: 100px;
+    }
+}
+
+/* Responsive - Mobile Landscape */
+@media (max-width: 768px) {
+    .header {
+        padding: 12px 20px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .nav-item {
+        width: 24px;
+        height: 24px;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 30px 20px;
+        gap: 24px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .animation-btn {
+        padding: 16px 32px;
+        font-size: 14px;
+    }
+
+    .image-placeholder {
+        width: 100%;
+        max-width: 280px;
+        height: 100px;
+    }
+
+    .content {
+        padding: 40px 20px;
+        gap: 36px;
+    }
+
+    .content-row,
+    .content-row.reverse {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .content-image {
+        width: 80px;
+        height: 100px;
+    }
+
+    .text-line.short {
+        width: 80%;
+        margin: 0 auto;
+    }
+
+    .grid-section {
+        padding: 30px 20px;
+    }
+
+    .image-grid {
+        gap: 12px;
+    }
+
+    .flip-card {
+        aspect-ratio: 1/1;
+    }
+
+    .image-overlay span {
+        font-size: 11px;
+        letter-spacing: 0.15em;
+    }
+
+    .image-overlay.multiline span {
+        font-size: 9px;
+    }
+
+    .back-title {
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .back-text {
+        font-size: 10px;
+    }
+
+    .flip-card-back {
+        padding: 12px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        max-width: 320px;
+    }
+
+    .grid-item {
+        width: 60px;
+        height: 60px;
+        border-radius: 10px;
+    }
+
+    .footer {
+        padding: 16px;
+        font-size: 12px;
+    }
+}
+
+/* Responsive - Mobile Portrait */
+@media (max-width: 480px) {
+    .header {
+        padding: 10px 16px;
+    }
+
+    .logo {
+        font-size: 14px;
+    }
+
+    .nav {
+        gap: 8px;
+    }
+
+    .nav-item {
+        width: 20px;
+        height: 20px;
+    }
+
+    .hero {
+        padding: 24px 16px;
+    }
+
+    .animation-btn {
+        padding: 14px 28px;
+        font-size: 13px;
+        border-radius: 10px;
+    }
+
+    .image-placeholder {
+        max-width: 220px;
+        height: 80px;
+        padding: 14px;
+        gap: 8px;
+    }
+
+    .image-placeholder .line {
+        height: 6px;
+    }
+
+    .content {
+        padding: 30px 16px;
+        gap: 30px;
+    }
+
+    .content-row {
+        gap: 16px;
+    }
+
+    .content-image {
+        width: 70px;
+        height: 90px;
+        border-radius: 12px;
+    }
+
+    .text-line {
+        height: 8px;
+    }
+
+    .grid-section {
+        padding: 24px 16px;
+    }
+
+    .image-grid {
+        gap: 10px;
+    }
+
+    .image-overlay span {
+        font-size: 10px;
+        letter-spacing: 0.12em;
+    }
+
+    .image-overlay.multiline span {
+        font-size: 8px;
+    }
+
+    .back-title {
+        font-size: 12px;
+        margin-bottom: 4px;
+    }
+
+    .back-text {
+        font-size: 9px;
+        line-height: 1.4;
+    }
+
+    .flip-card-back {
+        padding: 10px;
+    }
+
+    .grid {
+        gap: 10px;
+        max-width: 260px;
+    }
+
+    .grid-item {
+        width: 50px;
+        height: 50px;
+        border-radius: 8px;
+    }
+
+    .footer {
+        padding: 14px;
+        font-size: 11px;
+    }
+}
+
+/* Responsive - Very Small Screens */
+@media (max-width: 360px) {
+    .grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        max-width: 220px;
+    }
+
+    .grid-item {
+        width: 42px;
+        height: 42px;
+    }
+
+    .content-image {
+        width: 60px;
+        height: 80px;
+    }
+}
